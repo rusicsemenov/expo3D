@@ -89,7 +89,6 @@ export class ShaderParticles {
             opacities[i] = (Math.sin(clock.elapsedTime * 2 + i) + 1) / 2;
         }
         this.geometryOfPoint.attributes.aOpacity.needsUpdate = true;
-
-        // this.points.rotation.y += 0.0005;
+        this.points.rotation.y += 0.0005;
     }
 }

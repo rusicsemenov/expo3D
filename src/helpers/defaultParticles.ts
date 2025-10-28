@@ -3,7 +3,7 @@ import * as THREE from "three";
 export class DefaultParticles {
     private readonly count: number;
     private readonly scene: THREE.Scene;
-    private particles: THREE.Points | undefined;
+    private points: THREE.Points | undefined;
     private positions: Float32Array | undefined;
     private geometryOfPoint: THREE.BufferGeometry | undefined;
 
@@ -48,15 +48,12 @@ export class DefaultParticles {
             depthWrite: false,
         });
 
-        this.particles = new THREE.Points(
-            this.geometryOfPoint,
-            materialOfPoint,
-        );
-        this.scene.add(this.particles);
+        this.points = new THREE.Points(this.geometryOfPoint, materialOfPoint);
+        this.scene.add(this.points);
     }
 
     update(clock: THREE.Clock) {
-        if (!this.geometryOfPoint || !this.particles) {
+        if (!this.geometryOfPoint || !this.points) {
             return;
         }
 
@@ -72,6 +69,6 @@ export class DefaultParticles {
             }
         }
         this.geometryOfPoint.attributes.position.needsUpdate = true;
-        // this.particles.rotation.y += 0.001;
+        this.points.rotation.y += 0.001;
     }
 }
