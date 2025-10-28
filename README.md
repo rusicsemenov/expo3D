@@ -1,84 +1,129 @@
-# Front-End Developer Trial Task: Immersive Cinematic UI
+# Three.js Box
 
-## Objective
-Your goal is to showcase your ability to build a modern, non-standard, and interactive user interface. We want to see your problem-solving skills and your eye for detail in creating polished, engaging web experiences.
+A modern Three.js visualization project featuring animated 3D cubes, custom shader particles, lighting effects, and interactive controls.
 
-## The Task
-Reproduce the core user interface and scroll-driven experience of this cinematic website:
-**[https://wakanda-forever-master.dogstudio-dev.co/zerolimits](https://wakanda-forever-master.dogstudio-dev.co/zerolimits)**
+## 🎯 Features
 
-Your solution should be as close as possible to the original in terms of layout, typography, and animations.
+-   **Animated 3D Cubes**: Rotating green boxes with shadow casting and receiving
+-   **Custom Shader Particles**: Animated particle system with custom vertex and fragment shaders
+-   **Interactive Camera**: OrbitControls for smooth camera navigation
+-   **Dynamic Lighting**: Ambient and point lights with realistic shadow mapping
+-   **Development Tools**: Built-in dev helpers and visual debugging controls
+-   **Responsive Design**: Auto-adjusting renderer for different screen sizes
 
-## The Creative Challenge (Replacing the 3D)
-The original site is built around a complex 3D animation. **You are not required to replicate the 3D model.**
+## 🛠️ Tech Stack
 
-Instead, we want you to creatively replace it with a solution that maintains the site's immersive and cinematic feel. This is where you can demonstrate your problem-solving skills. Some ideas include:
+-   [Three.js](https://threejs.org/) - 3D graphics library
+-   [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
+-   [Vite](https://vitejs.dev/) - Fast build tool and dev server
+-   [Biome](https://biomejs.dev/) - Lightning fast linter and formatter
+-   [OrbitControls](https://threejs.org/docs/#examples/en/controls/OrbitControls) - Camera controls
 
-*   A high-quality, looping video background (AI-generated or stock).
-*   An abstract generative animation using CSS, Canvas, or WebGL (e.g., particles, shaders).
-*   A clever parallax effect with 2D image layers.
-*   Any other creative solution you think fits the aesthetic.
+## 📦 Installation
 
-## Key Areas to Focus On
+This project uses [pnpm](https://pnpm.io/) as the package manager.
 
-*   **Scroll-driven Animations:** The synchronization of scrolling with element transitions (fade, move, scale) is the most critical aspect.
-*   **Layout & Typography:** Match the visual structure, font styles, and spacing.
-*   **Performance:** The experience should be smooth and responsive.
-*   **Overall Atmosphere:** Capture the "feel" of the original site.
+```bash
+# Install dependencies
+pnpm install
+```
 
-## Technical Requirements
+## 🚀 Usage
 
-*   You are free to use any modern front-end framework (React, Vue, Svelte) or vanilla JavaScript.
-*   Animation libraries like GSAP, Framer Motion, or ScrollTrigger are encouraged.
-*   The code must be your own.
+### Development
 
-## Deliverables
+Start the development server:
 
-1.  **Source Code:** Commit all your final source code to this repository.
-2.  **Live Deployment:** Add the link to your live, deployed solution in the `report.md` file.
+```bash
+pnpm dev
+```
 
-### Video Walkthrough
+Open your browser to `http://localhost:5173` (or the port shown in the terminal).
 
-The video walkthrough is a crucial part of your submission. It's your opportunity to showcase not just the final product, but also your thought process, problem-solving skills, and technical decisions. Think of it as a brief presentation to our team.
+### Build
 
----
+Create a production build:
 
-#### Guidelines & Tools
+```bash
+pnpm build
+```
 
-  **Length:** Please keep the video concise, around **3-5 minutes with your voice explanations of the process**.
-  **Recording Software:** You can use any screen recording tool you are comfortable with. Free and popular options include **OBS Studio**, **Bandicam**, **Loom**, or the built-in recorders in Windows (Win+G) and macOS (Cmd+Shift+5).
-  **Video Hosting:** Please provide shared access to the video link on Google Drive.
-    > ❗ **Important:** Please do not send the video file as an email attachment. You must commit it to your repository.
-  **Focus:** We value clarity and substance over production quality. A simple screen recording with clear audio is perfect.
+### Preview
 
----
+Preview the production build locally:
 
-#### What to Cover in Your Video
+```bash
+pnpm preview
+```
 
-Please structure your walkthrough to cover the following points:
+## 🎮 Controls
 
-1.  **Project Demonstration (The "What")**
-    *   Start with a brief tour of the finished project.
-    *   Show the main features in action and demonstrate that the core requirements of the task have been met.
-    *   Walk us through the primary user flow or interaction path.
+-   **Mouse Drag**: Rotate the camera around the scene
+-   **Mouse Wheel**: Zoom in/out
+-   **Dev Mode Button**: Toggle development helpers (axes, lights, etc.)
 
-2.  **Approach & Architecture (The "Why")**
-    *   Briefly explain your interpretation of the task's main challenge.
-    *   Describe the overall architecture or approach you took and, most importantly, **why you chose it**. (e.g., Why did you structure your code this way? What was your strategy for the most complex part?).
+## 📁 Project Structure
 
-3.  **Technical Highlights (The "How")**
-    *   Highlight 1-2 key technical decisions you made. You don't need to explain your entire codebase.
-    *   **Good topics to mention:**
-        *   Your choice of a key library, framework, or technology and the reason behind it.
-        *   A design pattern or code structure you implemented (e.g., component architecture, state management, API design).
-        *   How you solved a specific technical problem, like performance optimization, data handling, or a complex algorithm.
-    *   Feel free to show a specific code snippet you are proud of and briefly explain its purpose.
+```
+threeJS-box/
+├── public/
+│   └── textures/
+│       └── particle.png          # Particle texture
+├── src/
+│   ├── helpers/
+│   │   ├── defaultParticles.ts   # Basic particle system
+│   │   ├── devHelpers.ts         # Development debugging tools
+│   │   └── shaderParticles.ts    # Custom shader-based particles
+│   ├── main.ts                   # Entry point and scene setup
+│   └── style.css                 # Global styles
+├── biome.json                    # Biome linter/formatter config
+├── index.html                    # HTML entry point
+├── package.json                  # Dependencies and scripts
+├── tsconfig.json                 # TypeScript configuration
+└── README.md                     # This file
+```
 
-4.  **AI Tool Usage**
-    *   Please state whether you used AI tools (e.g., GitHub Copilot, ChatGPT) while working on the project.
-    *   If you did, briefly mention which tools you used and for what purpose (e.g., "for generating boilerplate code," "for brainstorming solutions," or "for debugging a specific issue").
+## 🎨 Key Components
 
-5.  **Reflection (Optional but Encouraged)**
-    *   Briefly mention any potential limitations of your current solution or what you would improve or add if you had more time. This demonstrates foresight and a good understanding of trade-offs.
+### Shader Particles
 
-We are excited to see your interpretation and how you tackle the challenge.
+The project features a custom shader-based particle system (`ShaderParticles`) that uses:
+
+-   **Vertex Shader**: Animates particles with sine waves based on time
+-   **Fragment Shader**: Creates glowing, flickering particles with smooth edges
+-   **Additive Blending**: Creates beautiful glow effects
+
+### Scene Elements
+
+-   Two rotating green cubes with shadow casting
+-   Ambient light for general illumination
+-   Point light with soft shadows (PCFSoftShadowMap)
+-   Animated particle system (500 particles by default)
+
+## 🛠️ Development
+
+### Linting & Formatting
+
+The project uses Biome for linting and formatting:
+
+```bash
+# Format code
+pnpm biome format --write .
+
+# Lint code
+pnpm biome lint .
+```
+
+### TypeScript
+
+Type checking is integrated into the build process. Use your IDE's TypeScript integration for real-time error checking.
+
+## 📝 Notes
+
+-   The scene is configured for real-time rendering with shadows enabled
+-   Particle count can be adjusted in `main.ts` by changing the count parameter
+-   You can toggle between `DefaultParticles` and `ShaderParticles` by commenting/uncommenting the respective lines in `main.ts`
+
+## 📄 License
+
+Private project.
