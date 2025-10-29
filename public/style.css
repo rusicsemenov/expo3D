@@ -11,6 +11,8 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+
+    --progress: 0%;
 }
 
 * {
@@ -22,6 +24,31 @@
 #canvas-main {
     position: absolute;
     inset: 0;
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    background-color: #242424;
+    z-index: 10;
+}
+
+#loader-message {
+    position: relative;
+}
+
+#loader-message:after {
+    content: "";
+    display: block;
+    position: absolute;
+    background-color: white;
+    width: var(--progress);
+    height: 2px;
+    bottom: -0.5rem;
 }
 
 footer {

@@ -9,12 +9,14 @@
         "preview": "vite preview"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.3.1",
+        "@biomejs/biome": "2.3.2",
+        "@tweakpane/core": "^2.0.5",
         "@types/three": "^0.180.0",
         "typescript": "~5.9.3",
-        "vite": "^7.1.7"
+        "vite": "^7.1.12"
     },
     "dependencies": {
-        "three": "^0.180.0"
+        "three": "^0.180.0",
+        "tweakpane": "^4.0.5"
     }
 }

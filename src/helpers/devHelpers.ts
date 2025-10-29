@@ -1,15 +1,15 @@
 import * as THREE from "three";
-import Stats from "three/examples/jsm/libs/stats.module";
+import Stats from "three/examples/jsm/libs/stats.module.js";
 
 export class DevHelpers {
     public stets: Stats | undefined;
     private readonly scene: THREE.Scene;
-    private readonly pointLight: THREE.PointLight;
+    private readonly pointLight: THREE.PointLight | undefined;
     private axesHelper: THREE.AxesHelper | undefined;
     private gridHelper: THREE.GridHelper | undefined;
     private pointLightHelper: THREE.PointLightHelper | undefined;
 
-    constructor(scene: THREE.Scene, pointLight: THREE.PointLight) {
+    constructor(scene: THREE.Scene, pointLight?: THREE.PointLight) {
         this.scene = scene;
         this.pointLight = pointLight;
     }
@@ -21,11 +21,13 @@ export class DevHelpers {
         this.gridHelper = new THREE.GridHelper(10, 10);
         this.scene.add(this.gridHelper);
 
-        this.pointLightHelper = new THREE.PointLightHelper(
-            this.pointLight,
-            0.1,
-        );
-        this.scene.add(this.pointLightHelper);
+        if (this.pointLight) {
+            this.pointLightHelper = new THREE.PointLightHelper(
+                this.pointLight,
+                0.1,
+            );
+            this.scene.add(this.pointLightHelper);
+        }
 
         this.stets = new Stats();
         document.body.appendChild(this.stets.dom);
