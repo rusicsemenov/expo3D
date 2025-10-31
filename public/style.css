@@ -68,3 +68,25 @@ button {
     font-size: 1rem;
     cursor: pointer;
 }
+
+#tooltip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transition:
+        opacity 500ms ease,
+        left 300ms ease,
+        top 300ms ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#tooltip.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#tooltip iframe {
+    max-width: 90vw;
+    max-height: 50vh;
+}

@@ -38,6 +38,7 @@ export class ShaderParticles {
     constructor(count: number, scene: THREE.Scene) {
         this.count = count;
         this.scene = scene;
+        this.init();
     }
 
     init() {

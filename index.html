@@ -1,32 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96" />
-		<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
-		<link rel="shortcut icon" href="/favicons/favicon.ico" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
-		<meta name="apple-mobile-web-app-title" content="threeJs" />
-		<link rel="manifest" href="/site.webmanifest" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>ThreeJs example project</title>
-		<link rel="stylesheet" href="/style.css">
-	</head>
-	<body>
-		<script type="module" src="/src/main.ts"></script>
-		<div id="app">
-			<div id="loader">
-				<span id="loader-message">
-					Loading...
-				</span>
-			</div>
+    <head>
+        <meta charset="UTF-8">
+        <link
+                rel="icon"
+                type="image/png"
+                href="/favicons/favicon-96x96.png"
+                sizes="96x96"
+        >
+        <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
+        <link rel="shortcut icon" href="/favicons/favicon.ico">
+        <link
+                rel="apple-touch-icon"
+                sizes="180x180"
+                href="/favicons/apple-touch-icon.png"
+        >
+        <meta name="apple-mobile-web-app-title" content="threeJs">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ThreeJs example project</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <script type="module" src="/src/main.ts"></script>
+        <div id="app">
+            <div id="loader">
+                <span id="loader-message"> Loading... </span>
+            </div>
 
-			<canvas id="canvas-main"></canvas>
+            <canvas id="canvas-main"></canvas>
 
-			<footer>
-				<p>ThreeJs example project</p>
-				<button id="devModeControl">devMove</button>
-			</footer>
-		</div>
-	</body>
+            <div id="tooltip">
+                <iframe
+                        width="400"
+                        height="225"
+                        src="https://www.youtube.com/embed/H6CWWRH2QUw?si=b4YiUmfLZsO0kI94"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                ></iframe>
+            </div>
+
+            <footer>
+                <p>ThreeJs example project</p>
+                <button id="devModeControl">devMove</button>
+            </footer>
+        </div>
+    </body>
 </html>

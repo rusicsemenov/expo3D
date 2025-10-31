@@ -1,17 +1,26 @@
 import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import {
+    initialCameraXPosition,
+    initialCameraYPosition,
+    initialCameraZPosition,
+    particlesCount,
+} from "./constants/initialOptions.ts";
 import { DevHelpers } from "./helpers/devHelpers.ts";
+import { getInterpolatedCamera } from "./helpers/getInterpolatedCamera.ts";
+import { MouseControl } from "./helpers/mouseControll.ts";
 import { ShaderParticles } from "./helpers/shaderParticles.ts";
+import { VideoScreen } from "./helpers/videoScreen.ts";
 
 const scene = new THREE.Scene();
 const clock = new THREE.Clock();
 
-// CAMERA
+let activeMesh: THREE.Intersection<
+    THREE.Object3D<THREE.Object3DEventMap>
+> | null = null;
 
-const initialCameraXPosition = 5;
-const initialCameraYPosition = 1;
-const initialCameraZPosition = 4;
+// CAMERA
 
 const camera = new THREE.PerspectiveCamera(
     75,
@@ -26,12 +35,15 @@ camera.position.set(
 );
 
 // LOADER
+
 const loader = new GLTFLoader();
 
 const draco = new DRACOLoader();
 draco.setDecoderConfig({ type: "js" });
 draco.setDecoderPath("https://www.gstatic.com/draco/v1/decoders/");
 loader.setDRACOLoader(draco);
+
+// Load GLTF model
 
 const boulderUrl = new URL("/models/stand.glb", import.meta.url).href;
 loader.load(
@@ -90,6 +102,7 @@ function hideLoader() {
 }
 
 // LIGHTS
+
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
 scene.add(ambientLight);
 
@@ -98,10 +111,13 @@ directionalLight.position.set(4, 4, 3);
 directionalLight.castShadow = true;
 scene.add(directionalLight);
 
+// VIDEO
+
+const videoScreen = new VideoScreen(scene);
+
 // PARTICLES
 
-const particles = new ShaderParticles(500, scene);
-particles.init();
+const particles = new ShaderParticles(particlesCount, scene);
 
 // RENDERER
 
@@ -133,7 +149,7 @@ if (devModeControl) {
             return;
         }
 
-        if (helpers.stets) {
+        if (helpers.stats) {
             helpers.unmount();
         } else {
             helpers.mount();
@@ -143,116 +159,70 @@ if (devModeControl) {
 
 // MOUSE
 
-const mouse = { x: 0, y: 0 };
-const wheel = { position: 0, max: 100 };
+const mouseControl = new MouseControl();
 
-const targetPoints: Record<
-    number,
-    { pos: THREE.Vector3; look: THREE.Vector3 }
-> = {
-    0: {
-        pos: new THREE.Vector3(
-            initialCameraXPosition,
-            initialCameraYPosition,
-            initialCameraZPosition,
-        ),
-        look: new THREE.Vector3(0, 0, 0),
-    },
-    20: {
-        pos: new THREE.Vector3(0, 0, 1.05),
-        look: new THREE.Vector3(-2.5, 0.5, 0.75),
-    },
-    40: {
-        pos: new THREE.Vector3(-1.2, 0.32, 0.1),
-        look: new THREE.Vector3(-1.85, 0.1, -3.7),
-    },
-    50: {
-        pos: new THREE.Vector3(-0.98, 0.21, 0.1),
-        look: new THREE.Vector3(-0.55, 0.21, -3.27),
-    },
-    60: {
-        pos: new THREE.Vector3(-0.12, 0.21, 0.21),
-        look: new THREE.Vector3(0.05, 0.21, -3.27),
-    },
-    70: {
-        pos: new THREE.Vector3(1.3, 0.32, 0.32),
-        look: new THREE.Vector3(1.19, 0.21, -3.27),
-    },
-    80: {
-        pos: new THREE.Vector3(2.17, 0, 0.32),
-        look: new THREE.Vector3(2.5, 0.65, -4.14),
-    },
-    100: {
-        pos: new THREE.Vector3(
-            initialCameraXPosition,
-            initialCameraYPosition,
-            initialCameraZPosition,
-        ),
-        look: new THREE.Vector3(0, 0, 0),
-    },
-};
-
-function getInterpolatedCamera(scroll: number) {
-    const keys = Object.keys(targetPoints)
-        .map(Number)
-        .sort((a, b) => a - b);
-    let prevKey: number = keys[0];
-    let nextKey: number = keys.at(-1) as number;
-
-    // Находим ближайшие ключи
-    for (let i = 0; i < keys.length - 1; i++) {
-        if (scroll >= keys[i] && scroll <= keys[i + 1]) {
-            prevKey = keys[i];
-            nextKey = keys[i + 1];
-            break;
-        }
-    }
-    console.clear();
-    console.log({ prevKey, nextKey, scroll });
-
-    const progress = (scroll - prevKey) / (nextKey - prevKey);
-
-    return {
-        pos: new THREE.Vector3().lerpVectors(
-            targetPoints[prevKey].pos,
-            targetPoints[nextKey].pos,
-            progress,
-        ),
-        look: new THREE.Vector3().lerpVectors(
-            targetPoints[prevKey].look,
-            targetPoints[nextKey].look,
-            progress,
-        ),
-    };
-}
-
-document.addEventListener("mousemove", (e) => {
-    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-});
-
-document.addEventListener("wheel", (e) => {
-    wheel.position += e.deltaY * 0.025;
-    if (wheel.position > wheel.max) wheel.position = 0;
-    if (wheel.position < 0) wheel.position = wheel.max;
-});
+// Raycaster for mouse interaction
+const raycaster = new THREE.Raycaster();
 
 // Animation loop
-
 const targetQuat = new THREE.Quaternion();
+
+// Tooltip handling
+
+const tooltip = document.getElementById("tooltip");
+function checkAndUpdateTooltip() {
+    if (!tooltip) {
+        return;
+    }
+
+    raycaster.setFromCamera(mouseControl.mouse, camera);
+    const intersects = raycaster.intersectObjects(
+        scene.children.filter((child) => "isMesh" in child && child.isMesh),
+        true,
+    );
+
+    if (intersects.length > 0) {
+        activeMesh = intersects[0];
+    } else if (activeMesh) {
+        activeMesh = null;
+    }
+
+    if (activeMesh?.object === videoScreen.screen) {
+        if (activeMesh) {
+            const point = activeMesh.point.clone();
+            point.project(camera);
+            const x = (point.x * 0.5 + 0.5) * window.innerWidth;
+            const y = (-point.y * 0.5 + 0.5) * window.innerHeight;
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y}px`;
+            if (!tooltip.classList.contains("active")) {
+                tooltip.classList.add("active");
+            }
+        }
+    } else if (!activeMesh && tooltip.classList.contains("active")) {
+        tooltip.classList.remove("active");
+    }
+}
 
 function animate() {
     // particles animation
     particles.update(clock);
 
-    const { pos, look } = getInterpolatedCamera(wheel.position);
+    // stop unnecessary calculations if mouse didn't move
+    if (!mouseControl.isTheSamePosition) {
+        checkAndUpdateTooltip();
+    }
+
+    /**
+     * camera animation based on scroll position
+     */
+    const { pos, look } = getInterpolatedCamera(mouseControl.wheel.position);
 
     // smooth camera follow
     const newPos = pos.clone();
-    newPos.x = pos.x * Math.cos(mouse.x * Math.PI * 0.2);
-    newPos.y = pos.y + mouse.y * 0.2;
-    newPos.z = pos.z + Math.sin(mouse.y * Math.PI * 0.2);
-
+    newPos.x = pos.x * Math.cos(mouseControl.mouse.x * Math.PI * 0.2);
+    newPos.y = pos.y + mouseControl.mouse.y * 0.2;
+    newPos.z = pos.z + Math.sin(mouseControl.mouse.y * Math.PI * 0.2);
     camera.position.lerp(newPos, 0.05);
 
     // smooth camera lookAt
@@ -260,8 +230,9 @@ function animate() {
     targetQuat.setFromRotationMatrix(m);
     camera.quaternion.slerp(targetQuat, 0.1);
 
-    if (helpers?.stets) {
-        helpers.stets.update();
+    // update helpers
+    if (helpers?.stats) {
+        helpers.stats.update();
     }
 
     renderer.render(scene, camera);
@@ -276,3 +247,12 @@ function onWindowResize() {
 }
 onWindowResize();
 window.addEventListener("resize", onWindowResize);
+
+// HANDLE MOUSE OUTSIDE OF WINDOW
+
+function stopRecalculatingMouseMovement() {
+    setTimeout(() => mouseControl.savePosition(), 100);
+}
+document.addEventListener("mouseout", stopRecalculatingMouseMovement);
+window.addEventListener("blur", stopRecalculatingMouseMovement);
+tooltip?.addEventListener("mouseover", stopRecalculatingMouseMovement);
