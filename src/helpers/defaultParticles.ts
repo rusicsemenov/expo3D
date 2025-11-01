@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from 'three';
 
 export class DefaultParticles {
     private readonly count: number;
@@ -20,21 +20,21 @@ export class DefaultParticles {
 
         this.geometryOfPoint = new THREE.BufferGeometry();
         this.geometryOfPoint.setAttribute(
-            "position",
+            'position',
             new THREE.BufferAttribute(this.positions, 3),
         );
 
         const textureLoader = new THREE.TextureLoader();
         const particleTexture = textureLoader.load(
-            "/textures/particle.png",
+            '/textures/particle.png',
             () => {
-                console.log("Texture loaded successfully");
+                console.log('Texture loaded successfully');
             },
             (...props) => {
-                console.log("Loading texture:", ...props);
+                console.log('Loading texture:', ...props);
             },
             (e) => {
-                console.log("Error loading texture:", e);
+                console.log('Error loading texture:', e);
             },
         );
 

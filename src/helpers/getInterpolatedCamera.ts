@@ -1,5 +1,5 @@
-import * as THREE from "three";
-import { targetPoints } from "../constants/targetPoints.ts";
+import * as THREE from 'three';
+import { targetPoints } from '../constants/targetPoints.ts';
 
 export function getInterpolatedCamera(scroll: number) {
     const keys = Object.keys(targetPoints)
@@ -7,7 +7,7 @@ export function getInterpolatedCamera(scroll: number) {
         .sort((a, b) => a - b);
 
     if (keys.length === 0) {
-        throw new Error("targetPoints must contain at least one entry");
+        throw new Error('targetPoints must contain at least one entry');
     }
 
     let prevKey: number = keys[0];

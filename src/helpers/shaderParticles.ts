@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from 'three';
 
 const vertexShader = `
   uniform float uTime;
@@ -54,11 +54,11 @@ export class ShaderParticles {
 
         this.geometryOfPoint = new THREE.BufferGeometry();
         this.geometryOfPoint.setAttribute(
-            "position",
+            'position',
             new THREE.BufferAttribute(this.positions, 3),
         );
         this.geometryOfPoint.setAttribute(
-            "aOpacity",
+            'aOpacity',
             new THREE.BufferAttribute(this.aOpacity, 1),
         );
         this.materialOfPoint = new THREE.ShaderMaterial({
