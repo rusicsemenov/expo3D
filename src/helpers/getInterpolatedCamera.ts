@@ -1,17 +1,17 @@
 import * as THREE from 'three';
-import { targetPoints } from '../constants/targetPoints.ts';
+import { type TPoint, targetPoints } from '../constants/targetPoints.ts';
 
 export function getInterpolatedCamera(scroll: number) {
     const keys = Object.keys(targetPoints)
         .map(Number)
-        .sort((a, b) => a - b);
+        .sort((a, b) => a - b) as TPoint[];
 
     if (keys.length === 0) {
         throw new Error('targetPoints must contain at least one entry');
     }
 
-    let prevKey: number = keys[0];
-    let nextKey: number = keys.at(-1) as number;
+    let prevKey: TPoint = keys[0];
+    let nextKey: TPoint = keys.at(-1) || keys[0];
 
     // Find the nearest bounding keys
     for (let i = 0; i < keys.length - 1; i++) {
