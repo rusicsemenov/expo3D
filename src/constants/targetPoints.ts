@@ -5,8 +5,11 @@ import {
     initialCameraZPosition,
 } from './initialOptions.ts';
 
+type TPoints = 0 | 20 | 40 | 50 | 60 | 70 | 80 | 100;
+type TBannerPoints = 40 | 50 | 60 | 70 | 80;
+
 export const targetPoints: Record<
-    number,
+    TPoints,
     { pos: THREE.Vector3; look: THREE.Vector3 }
 > = {
     0: {
@@ -52,3 +55,34 @@ export const targetPoints: Record<
 };
 
 export const targetPointKeys = Object.keys(targetPoints).map(Number);
+
+export const bannersPositionObject: Record<
+    TBannerPoints,
+    Record<'x' | 'y' | 'z', number>
+> = {
+    40: {
+        x: -1.57,
+        y: 0.08,
+        z: -0.99,
+    },
+    50: {
+        x: -0.57,
+        y: 0.08,
+        z: -0.99,
+    },
+    60: {
+        x: 0.43,
+        y: 0.08,
+        z: -0.99,
+    },
+    70: {
+        x: 1.43,
+        y: 0.08,
+        z: -0.99,
+    },
+    80: {
+        x: 2.43,
+        y: 0.08,
+        z: -0.99,
+    },
+};
