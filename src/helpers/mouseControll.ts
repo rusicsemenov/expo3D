@@ -2,79 +2,79 @@ import * as THREE from 'three';
 import { targetPointKeys } from '../constants/targetPoints.ts';
 
 export class MouseControl {
-	public mouse: THREE.Vector2 = new THREE.Vector2(0, 0);
-	public prevMouse: THREE.Vector2 = new THREE.Vector2(0, 0);
-	public wheel: { position: number; max: number } = { position: 0, max: 100 };
+    public mouse: THREE.Vector2 = new THREE.Vector2(0, 0);
+    public prevMouse: THREE.Vector2 = new THREE.Vector2(0, 0);
+    public wheel: { position: number; max: number } = { position: 0, max: 100 };
 
-	constructor() {
-		this.init();
-	}
+    constructor() {
+        this.init();
+    }
 
-	init() {
-		this.savePosition();
+    init() {
+        this.savePosition();
 
-		document.addEventListener('mousemove', (e) => {
-			this.savePosition();
-			this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-			this.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-		});
+        document.addEventListener('mousemove', (e) => {
+            this.savePosition();
+            this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            this.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
 
-		document.addEventListener(
-			'wheel',
-			(e) => {
-				this.wheel.position += e.deltaY * 0.025;
-				if (this.wheel.position > this.wheel.max) {
-					this.wheel.position = 0;
-				}
-				if (this.wheel.position < 0) {
-					this.wheel.position = this.wheel.max;
-				}
-			},
-			{ passive: true }
-		);
-	}
+        document.addEventListener(
+            'wheel',
+            (e) => {
+                this.wheel.position += e.deltaY * 0.025;
+                if (this.wheel.position > this.wheel.max) {
+                    this.wheel.position = 0;
+                }
+                if (this.wheel.position < 0) {
+                    this.wheel.position = this.wheel.max;
+                }
+            },
+            { passive: true },
+        );
+    }
 
-	get isTheSamePosition(): boolean {
-		return (
-			this.prevMouse.x === this.mouse.x &&
-			this.prevMouse.y === this.mouse.y
-		);
-	}
+    get isTheSamePosition(): boolean {
+        return (
+            this.prevMouse.x === this.mouse.x &&
+            this.prevMouse.y === this.mouse.y
+        );
+    }
 
-	savePosition() {
-		this.prevMouse = this.mouse.clone();
-	}
+    savePosition() {
+        this.prevMouse = this.mouse.clone();
+    }
 
-	get getCurrentPositionIndex(): number {
-		const normalizedPosition = this.wheel.position % this.wheel.max;
-		const currentIndex = targetPointKeys.findIndex(
-			(key) => key > normalizedPosition
-		);
-		return currentIndex > 0 ? currentIndex - 1 : 0;
-	}
+    get getCurrentPositionIndex(): number {
+        const normalizedPosition = this.wheel.position % this.wheel.max;
+        const currentIndex = targetPointKeys.findIndex(
+            (key) => key > normalizedPosition,
+        );
+        return currentIndex > 0 ? currentIndex - 1 : 0;
+    }
 
-	setNextPosition() {
-		const nextIndex =
-			(this.getCurrentPositionIndex + 1) % targetPointKeys.length;
-		this.wheel.position = targetPointKeys[nextIndex];
-	}
+    setNextPosition() {
+        const nextIndex =
+            (this.getCurrentPositionIndex + 1) % targetPointKeys.length;
+        this.wheel.position = targetPointKeys[nextIndex];
+    }
 
-	setPreviousPosition() {
-		const currentIndex = this.getCurrentPositionIndex;
-		const nextIndex =
-			currentIndex === 0 || currentIndex === targetPointKeys.length
-				? targetPointKeys.length - 2
-				: currentIndex - 1;
-		this.wheel.position = targetPointKeys[nextIndex];
-	}
+    setPreviousPosition() {
+        const currentIndex = this.getCurrentPositionIndex;
+        const nextIndex =
+            currentIndex === 0 || currentIndex === targetPointKeys.length
+                ? targetPointKeys.length - 2
+                : currentIndex - 1;
+        this.wheel.position = targetPointKeys[nextIndex];
+    }
 
-	setWheelPosition(position: number) {
-		this.wheel.position = position;
-		if (this.wheel.position > this.wheel.max) {
-			this.wheel.position = 0;
-		}
-		if (this.wheel.position < 0) {
-			this.wheel.position = this.wheel.max;
-		}
-	}
+    setWheelPosition(position: number) {
+        this.wheel.position = position;
+        if (this.wheel.position > this.wheel.max) {
+            this.wheel.position = 0;
+        }
+        if (this.wheel.position < 0) {
+            this.wheel.position = this.wheel.max;
+        }
+    }
 }

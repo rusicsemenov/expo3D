@@ -22,92 +22,92 @@ const fragmentShader = `
   `;
 
 type TPosition = {
-	x: number;
-	y: number;
-	z: number;
+    x: number;
+    y: number;
+    z: number;
 };
 
 export type TBannerMesh = THREE.Mesh<
-	THREE.PlaneGeometry,
-	THREE.ShaderMaterial
+    THREE.PlaneGeometry,
+    THREE.ShaderMaterial
 > & {
-	targetPoint?: number;
+    targetPoint?: number;
 };
 
 export class BannerController {
-	private readonly position: TPosition;
-	private readonly size: { width: number; height: number } = {
-		width: 0.96,
-		height: 1.88,
-	};
-	private readonly scene: THREE.Scene;
-	public readonly targetPoint: number = 0;
-	public plane: TBannerMesh | undefined;
-	public active: boolean = false;
-	private opacityTween?: gsap.core.Tween;
+    private readonly position: TPosition;
+    private readonly size: { width: number; height: number } = {
+        width: 0.96,
+        height: 1.88,
+    };
+    private readonly scene: THREE.Scene;
+    public readonly targetPoint: number = 0;
+    public plane: TBannerMesh | undefined;
+    public active: boolean = false;
+    private opacityTween?: gsap.core.Tween;
 
-	constructor(scene: THREE.Scene, position: TPosition, targetPoint: number) {
-		this.position = position;
-		this.scene = scene;
-		this.targetPoint = targetPoint;
-		this.init();
-	}
+    constructor(scene: THREE.Scene, position: TPosition, targetPoint: number) {
+        this.position = position;
+        this.scene = scene;
+        this.targetPoint = targetPoint;
+        this.init();
+    }
 
-	init() {
-		const planeGeometry = new THREE.PlaneGeometry(
-			this.size.width,
-			this.size.height
-		);
-		const planeMaterial = new THREE.ShaderMaterial({
-			transparent: true,
-			uniforms: {
-				color1: { value: new THREE.Color(0xffffff) },
-				color2: { value: new THREE.Color(0xffffff) },
-				uOpacity: { value: 0 },
-			},
-			vertexShader,
-			fragmentShader,
-		});
+    init() {
+        const planeGeometry = new THREE.PlaneGeometry(
+            this.size.width,
+            this.size.height,
+        );
+        const planeMaterial = new THREE.ShaderMaterial({
+            transparent: true,
+            uniforms: {
+                color1: { value: new THREE.Color(0xffffff) },
+                color2: { value: new THREE.Color(0xffffff) },
+                uOpacity: { value: 0 },
+            },
+            vertexShader,
+            fragmentShader,
+        });
 
-		const plane = new THREE.Mesh(
-			planeGeometry,
-			planeMaterial
-		) as TBannerMesh;
+        const plane = new THREE.Mesh(
+            planeGeometry,
+            planeMaterial,
+        ) as TBannerMesh;
 
-		plane.name = 'plane';
-		plane.targetPoint = this.targetPoint;
-		plane.position.set(this.position.x, this.position.y, this.position.z);
-		this.scene.add(plane);
-		this.plane = plane;
-	}
+        plane.name = 'plane';
+        plane.targetPoint = this.targetPoint;
+        plane.position.set(this.position.x, this.position.y, this.position.z);
+        this.scene.add(plane);
+        this.plane = plane;
+    }
 
-	makeActive() {
-		if (!this.plane) {
-			return;
-		}
+    makeActive() {
+        if (!this.plane) {
+            return;
+        }
 
-		this.opacityTween?.kill();
-		this.opacityTween = gsap.to(this.plane.material.uniforms.uOpacity, {
-			value: 0.4,
-			duration: 0.5,
-			ease: 'power2.out',
-		});
+        this.opacityTween?.kill();
+        this.opacityTween = gsap.to(this.plane.material.uniforms.uOpacity, {
+            value: 0.4,
+            duration: 0.5,
+            ease: 'power2.out',
+        });
 
-		this.active = true;
-	}
+        this.active = true;
+    }
 
-	makeInactive() {
-		if (!this.plane || !this.active) {
-			return;
-		}
+    makeInactive() {
+        if (!this.plane || !this.active) {
+            return;
+        }
 
-		this.opacityTween?.kill();
-		this.opacityTween = gsap.to(this.plane.material.uniforms.uOpacity, {
-			value: 0,
-			duration: 0.5,
-			ease: 'power2.out',
-		});
+        this.opacityTween?.kill();
+        this.opacityTween = gsap.to(this.plane.material.uniforms.uOpacity, {
+            value: 0,
+            duration: 0.5,
+            ease: 'power2.out',
+        });
 
-		this.active = false;
-	}
+        this.active = false;
+    }
 }
