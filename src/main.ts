@@ -13,6 +13,8 @@ import { MouseControl } from './helpers/mouseControll.ts';
 import { ShaderParticles } from './helpers/shaderParticles.ts';
 import { VideoScreen } from './helpers/videoScreen.ts';
 
+import '../public/style.css';
+
 const scene = new THREE.Scene();
 const clock = new THREE.Clock();
 

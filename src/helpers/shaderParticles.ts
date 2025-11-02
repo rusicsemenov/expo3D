@@ -22,7 +22,8 @@ const fragmentShader = `
     float dist = length(gl_PointCoord - 0.5);
     float alphaCircle = smoothstep(0.5, 0.0, dist); // soft circle edge
     float flicker = abs(sin(uTime * 2.0 + vOpacity * 10.0)); // flickering effect
-    gl_FragColor = vec4(1.0, 0.8, 0.3, alphaCircle * flicker * vOpacity);
+    vec3 color = vec3(0.3, 0.7, 1.0); // color with glow
+    gl_FragColor = vec4(color, alphaCircle * flicker * vOpacity);
   }
 `;
 

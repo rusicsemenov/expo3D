@@ -15,6 +15,7 @@
     -moz-osx-font-smoothing: grayscale;
 
     --progress: 0%;
+    --blue-color: #4cb2ff;
 }
 
 * {
@@ -35,8 +36,15 @@
     position: fixed;
     inset: 0;
     display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
     flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
     justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
     align-items: center;
     font-size: 1.5rem;
     z-index: 10;
@@ -74,9 +82,13 @@
     width: 98px;
     height: 118px;
     background: url("./images/person.png") no-repeat 46px 0;
+    -webkit-animation:
+        900ms play steps(8) infinite,
+        15s step linear infinite;
     animation:
         900ms play steps(8) infinite,
         15s step linear infinite;
+    -webkit-filter: invert(100%);
     filter: invert(100%);
     position: absolute;
     bottom: 0;
@@ -84,9 +96,39 @@
     will-change: transform;
 }
 
+@-webkit-keyframes play {
+    100% {
+        background-position: -751px;
+    }
+}
+
 @keyframes play {
     100% {
         background-position: -751px;
+    }
+}
+
+@-webkit-keyframes step {
+    0%,
+    100% {
+        bottom: 0;
+        left: -100px;
+        transform: rotateY(0deg);
+    }
+
+    49.99% {
+        top: unset;
+        bottom: 0;
+        transform: rotateY(0deg);
+    }
+
+    50% {
+        left: calc(100vw);
+        transform: rotateY(180deg);
+    }
+
+    99.99% {
+        transform: rotateY(180deg);
     }
 }
 
@@ -150,10 +192,18 @@ button {
     position: absolute;
     top: 50%;
     left: 50%;
+    -webkit-transition:
+        opacity 500ms ease,
+        left 100ms ease,
+        top 100ms ease;
+    -o-transition:
+        opacity 500ms ease,
+        left 100ms ease,
+        top 100ms ease;
     transition:
         opacity 500ms ease,
-        left 300ms ease,
-        top 300ms ease;
+        left 100ms ease,
+        top 100ms ease;
     opacity: 0;
     visibility: hidden;
 }
@@ -176,7 +226,8 @@ button {
     height: 40px;
     line-height: 40px;
     border-radius: 50%;
-    color: white;
+    color: var(--blue-color);
+    -ms-transform: translateY(-50%);
     transform: translateY(-50%);
     transform-origin: top left;
     border: none;
@@ -190,5 +241,40 @@ button {
 .controls .button-previous {
     right: auto;
     left: 50px;
+    -ms-transform: translateY(-50%) scaleX(-1);
     transform: translateY(-50%) scaleX(-1);
+}
+
+#info-panel {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 400px;
+    max-width: calc(100vw - 10px);
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    color: var(--blue-color);
+    font-size: 0.875rem;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 1rem;
+    border-width: 3px;
+    border-style: solid;
+    border-image-source: linear-gradient(
+        to left,
+        var(--blue-color) 0%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    border-image-slice: 1;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#info-panel h2 {
+    margin-bottom: 0.5rem;
 }

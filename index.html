@@ -24,6 +24,7 @@
     </head>
     <body>
         <script type="module" src="/src/main.ts"></script>
+        <script type="module" src="/src/helpers/sphere.ts"></script>
         <div id="app">
             <div id="loader">
                 <div class="person"></div>
@@ -67,10 +68,13 @@
                 </button>
             </div>
 
-            <footer>
-                <p>ThreeJs example project</p>
-                <button id="devModeControl">devMove</button>
-            </footer>
+            <div id="info-panel" >
+                <div id="devModeControl">
+                    <h2>ThreeJs example project</h2>
+                    <p>Click here to see dev grid</p>
+                </div>
+            </div>
+
         </div>
     </body>
 </html>
