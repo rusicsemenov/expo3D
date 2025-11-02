@@ -14,6 +14,7 @@ import { ShaderParticles } from './helpers/shaderParticles.ts';
 import { VideoScreen } from './helpers/videoScreen.ts';
 
 import '../public/style.css';
+import { startGSAPAnimation } from './helpers/gsap.ts';
 
 const scene = new THREE.Scene();
 const clock = new THREE.Clock();
@@ -98,6 +99,7 @@ function hideLoader() {
             } else {
                 clearInterval(interval);
                 loaderElement.style.display = 'none';
+                startGSAPAnimation();
             }
         }, 30);
     }
