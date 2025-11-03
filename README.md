@@ -2,6 +2,10 @@
 
 An immersive Three.js web application featuring 3D model loading, video textures, interactive camera controls, shader-based particles, animated banners, and smooth UI animations.
 
+## Live Demo
+
+[Live Demo Link](https://obox.vialan.com.ua)
+
 ## 🎯 Features
 
 - **3D Model Loading**: GLTF model support with DRACO compression for optimized loading

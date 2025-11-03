@@ -22,16 +22,43 @@ export class MouseControl {
         document.addEventListener(
             'wheel',
             (e) => {
-                this.wheel.position += e.deltaY * 0.025;
-                if (this.wheel.position > this.wheel.max) {
-                    this.wheel.position = 0;
-                }
-                if (this.wheel.position < 0) {
-                    this.wheel.position = this.wheel.max;
-                }
+                this.updateWheel(e.deltaY);
             },
             { passive: true },
         );
+
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        document.addEventListener(
+            'touchstart',
+            (e) => {
+                touchStartY = e.touches[0].clientY;
+            },
+            { passive: true },
+        );
+
+        document.addEventListener(
+            'touchmove',
+            (e) => {
+                touchEndY = e.touches[0].clientY;
+                const deltaY = touchStartY - touchEndY;
+                this.updateWheel(deltaY * 0.5);
+                touchStartY = touchEndY;
+            },
+            { passive: true },
+        );
+    }
+
+    updateWheel(deltaY: number) {
+        this.wheel.position += deltaY * 0.025;
+
+        if (this.wheel.position > this.wheel.max) {
+            this.wheel.position = 0;
+        }
+        if (this.wheel.position < 0) {
+            this.wheel.position = this.wheel.max;
+        }
     }
 
     get isTheSamePosition(): boolean {
