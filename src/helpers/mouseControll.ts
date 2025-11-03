@@ -43,7 +43,7 @@ export class MouseControl {
             (e) => {
                 touchEndY = e.touches[0].clientY;
                 const deltaY = touchStartY - touchEndY;
-                this.updateWheel(deltaY * 0.5);
+                this.updateWheel(deltaY * 1.5);
                 touchStartY = touchEndY;
             },
             { passive: true },
