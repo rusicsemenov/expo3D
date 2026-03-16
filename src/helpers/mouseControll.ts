@@ -45,8 +45,11 @@ export class MouseControl {
                 const deltaY = touchStartY - touchEndY;
                 this.updateWheel(deltaY * 1.5);
                 touchStartY = touchEndY;
+
+                // Prevent scrolling the page. because it can make with page reloading on some mobile browsers.
+                e.preventDefault();
             },
-            { passive: true },
+            { passive: false },
         );
     }
 
